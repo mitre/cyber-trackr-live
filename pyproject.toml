@@ -1,0 +1,115 @@
+# pyproject.toml - Python package configuration for cyber-trackr-live
+# This is the main configuration file for building and publishing the Python client
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyber-trackr-live"
+dynamic = ["version"]
+description = "OpenAPI specification and Python client for the cyber.trackr.live API"
+readme = "README-PYTHON.md"
+authors = [
+    {name = "MITRE Corporation", email = "saf@mitre.org"}
+]
+license = {text = "Apache-2.0"}
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+keywords = [
+    "stig",
+    "srg",
+    "security",
+    "compliance",
+    "disa",
+    "rmf",
+    "cci",
+    "scap",
+    "cybersecurity",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "urllib3>=1.25.3",
+    "python-dateutil",
+    "pydantic>=2",
+    "typing-extensions>=4.7.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "black>=23.0",
+    "flake8>=6.0",
+    "mypy>=1.0",
+    "build>=1.0",
+    "twine>=4.0",
+]
+
+[project.urls]
+Homepage = "https://mitre.github.io/cyber-trackr-live/"
+Documentation = "https://mitre.github.io/cyber-trackr-live/"
+Repository = "https://github.com/mitre/cyber-trackr-live"
+"Bug Tracker" = "https://github.com/mitre/cyber-trackr-live/issues"
+Changelog = "https://github.com/mitre/cyber-trackr-live/blob/main/CHANGELOG-PYTHON.md"
+
+[tool.setuptools.dynamic]
+version = {attr = "cyber_trackr_client.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["python_client"]
+include = ["cyber_trackr_client*"]
+
+[tool.setuptools.package-data]
+cyber_trackr_client = ["py.typed"]
+
+# Black code formatting
+[tool.black]
+line-length = 100
+target-version = ["py38", "py39", "py310", "py311", "py312"]
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.venv
+  | \.eggs
+  | build
+  | dist
+)/
+'''
+
+# pytest configuration
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["python_tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = [
+    "--verbose",
+    "--cov=cyber_trackr_client",
+    "--cov-report=html",
+    "--cov-report=term-missing",
+]
+
+# mypy type checking
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true

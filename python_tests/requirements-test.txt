@@ -1,0 +1,10 @@
+# Python testing dependencies
+pytest>=7.0
+pytest-cov>=4.0
+pytest-mock>=3.10
+responses>=0.23.0  # For mocking HTTP requests
+black>=23.0  # Code formatting
+flake8>=6.0  # Linting
+mypy>=1.0  # Type checking
+bandit>=1.7  # Security linting
+safety>=2.0  # Dependency security check
