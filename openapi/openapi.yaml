@@ -58,6 +58,43 @@ x-code-samples:
     { |name, versions| \n  name.include?('Security_Requirements_Guide') || name.include?('(SRG)')\n}\n\n#
     Filter to get only SRGs\nsrgs = all_docs.select { |name, versions|\n  name.include?('Security_Requirements_Guide')
     || name.include?('(SRG)')\n}\n"
+- lang: Python
+  label: Fetch complete STIG with helper
+  source: |
+    from cyber_trackr_helper import CyberTrackrHelper
+
+    helper = CyberTrackrHelper()
+
+    # Fetch complete STIG with progress tracking
+    def progress(current, total, v_id):
+        print(f"Fetching {current}/{total}: {v_id}")
+
+    complete = helper.fetch_complete_stig(
+        'Juniper_SRX_Services_Gateway_ALG', '3', '3',
+        delay=0.1,
+        progress_callback=progress
+    )
+
+    print(f"Fetched {len(complete['requirements'])} requirements")
+- lang: Python
+  label: Smart search and filtering
+  source: |
+    from cyber_trackr_helper import CyberTrackrHelper
+
+    helper = CyberTrackrHelper()
+
+    # Smart search (handles "Red Hat", "RedHat", etc.)
+    redhat_stigs = helper.search_documents("Red Hat", doc_type='stig')
+    print(f"Found {len(redhat_stigs)} Red Hat STIGs")
+
+    # Or just list all STIGs/SRGs separately
+    stigs = helper.list_stigs()
+    srgs = helper.list_srgs()
+
+    # Fuzzy search with scoring
+    results = helper.fuzzy_search_documents("RedHat Linux", threshold=0.6)
+    for name, score, versions in results[:5]:
+        print(f"{score:.2f}: {name}")
 tags:
 - name: API Documentation
   description: Self-documenting API root endpoint

@@ -138,6 +138,15 @@ export default withMermaid(defineConfig({
               { text: 'v1.0.1', link: '/clients/ruby/releases/v1.0.1' },
               { text: 'v1.0.0', link: '/clients/ruby/releases/v1.0.0' }
             ]
+          },
+          {
+            text: 'Python Client',
+            items: [
+              { text: 'Overview', link: '/clients/python/' },
+              { text: 'Helper Methods', link: '/clients/python/helper-methods' },
+              { text: 'Examples', link: '/clients/python/examples' },
+              { text: 'Optimization Guide', link: '/clients/python/optimization' }
+            ]
           }
         ],
         '/project/': [
