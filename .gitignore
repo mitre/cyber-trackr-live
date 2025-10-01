@@ -1,5 +1,49 @@
 
 !.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.tox/
+.cache/
+.hypothesis/
+*.cover
+.hypothesis/
+
+# Python virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# Python client temporary test files
+python_client/test_*.py
+python_client/*.pyc
+
+# Generated Python client (keep in repo but exclude build artifacts)
+# python_client/cyber_trackr_client/cyber_trackr_api_client/  # Keep generated code
+
+# Archive and session files
 .archive/
 .DS_Store
 .env
