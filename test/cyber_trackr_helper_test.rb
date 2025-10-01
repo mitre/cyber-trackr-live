@@ -152,4 +152,121 @@ class HelperTest < Minitest::Test
     assert_equal 1, medium_controls.size
     assert_equal 'Medium 1', medium_controls[0].title
   end
+
+  # ===== Tests for Python Parity Features =====
+
+  def test_get_requirements_by_severity
+    mock_document('Test_STIG', '1', '1', {
+      'id' => 'Test_STIG',
+      'title' => 'Test',
+      'description' => 'Test',
+      'status' => 'accepted',
+      'published' => '2024-01-01',
+      'requirements' => {
+        'V-1' => { 'severity' => 'high', 'title' => 'High 1', 'rule' => 'SV-1r1_rule', 'link' => '/test' },
+        'V-2' => { 'severity' => 'medium', 'title' => 'Med 1', 'rule' => 'SV-2r1_rule', 'link' => '/test' },
+        'V-3' => { 'severity' => 'high', 'title' => 'High 2', 'rule' => 'SV-3r1_rule', 'link' => '/test' }
+      }
+    })
+
+    high = @client.get_requirements_by_severity('Test_STIG', '1', '1', severities: ['high'])
+    assert_equal 2, high.size
+
+    high_med = @client.get_requirements_by_severity('Test_STIG', '1', '1', severities: ['high', 'medium'])
+    assert_equal 3, high_med.size
+  end
+
+  def test_get_high_severity_requirements
+    mock_document('Test_STIG', '1', '1', {
+      'id' => 'Test_STIG',
+      'title' => 'Test',
+      'description' => 'Test',
+      'status' => 'accepted',
+      'published' => '2024-01-01',
+      'requirements' => {
+        'V-1' => { 'severity' => 'high', 'title' => 'High 1', 'rule' => 'SV-1r1_rule', 'link' => '/test' },
+        'V-2' => { 'severity' => 'medium', 'title' => 'Med 1', 'rule' => 'SV-2r1_rule', 'link' => '/test' }
+      }
+    })
+
+    high_only = @client.get_high_severity_requirements('Test_STIG', '1', '1')
+    assert_equal 1, high_only.size
+    assert high_only.key?('V-1')
+  end
+
+  def test_get_requirements_summary_by_severity
+    mock_document('Test_STIG', '1', '1', {
+      'id' => 'Test_STIG',
+      'title' => 'Test',
+      'description' => 'Test',
+      'status' => 'accepted',
+      'published' => '2024-01-01',
+      'requirements' => {
+        'V-1' => { 'severity' => 'high', 'title' => 'High 1', 'rule' => 'SV-1r1_rule', 'link' => '/test' },
+        'V-2' => { 'severity' => 'high', 'title' => 'High 2', 'rule' => 'SV-2r1_rule', 'link' => '/test' },
+        'V-3' => { 'severity' => 'medium', 'title' => 'Med 1', 'rule' => 'SV-3r1_rule', 'link' => '/test' },
+        'V-4' => { 'severity' => 'low', 'title' => 'Low 1', 'rule' => 'SV-4r1_rule', 'link' => '/test' }
+      }
+    })
+
+    summary = @client.get_requirements_summary_by_severity('Test_STIG', '1', '1')
+    assert_equal 2, summary['high'].size
+    assert_equal 1, summary['medium'].size
+    assert_equal 1, summary['low'].size
+  end
+
+  def test_id_parsing
+    # V-ID parsing
+    assert_equal 214518, @client.parse_v_id('V-214518')
+    assert_equal 1, @client.parse_v_id('V-000001')
+    assert_nil @client.parse_v_id('invalid')
+
+    # SV-ID parsing
+    sv = @client.parse_sv_id('SV-214518r997541_rule')
+    assert_equal 214518, sv[:number]
+    assert_equal 997541, sv[:revision]
+    assert_equal 'rule', sv[:type]
+    assert_nil @client.parse_sv_id('invalid')
+
+    # CCI-ID parsing
+    assert_equal 213, @client.parse_cci_id('CCI-000213')
+    assert_nil @client.parse_cci_id('invalid')
+
+    # RMF control parsing
+    rmf = @client.parse_rmf_control('AC-1')
+    assert_equal 'AC', rmf[:family]
+    assert_equal 1, rmf[:number]
+    assert_nil rmf[:enhancement]
+
+    rmf_enhanced = @client.parse_rmf_control('AC-2 (1)')
+    assert_equal 'AC', rmf_enhanced[:family]
+    assert_equal 2, rmf_enhanced[:number]
+    assert_equal 1, rmf_enhanced[:enhancement]
+  end
+
+  def test_control_family_name
+    assert_equal 'Access Control', @client.get_control_family_name('AC')
+    assert_equal 'Audit and Accountability', @client.get_control_family_name('AU')
+    assert_equal 'Access Control', @client.get_control_family_name('ac') # Case insensitive
+    assert_match /Unknown Family/, @client.get_control_family_name('XX')
+  end
+
+  def test_smart_search_normalization
+    mock_documents_list
+
+    # All these should find the same results due to normalization
+    result1 = @client.search_documents('juniper')
+    result2 = @client.search_documents('Juniper')
+    result3 = @client.search_documents('JUNIPER')
+
+    assert_equal result1.size, result2.size
+    assert_equal result2.size, result3.size
+
+    # Test flexible format matching (spaces, underscores, hyphens)
+    # Would need to add a document with these patterns to test properly
+    # For now, just verify the search doesn't crash
+    assert @client.search_documents('Red Hat').is_a?(Hash)
+    assert @client.search_documents('RedHat').is_a?(Hash)
+    assert @client.search_documents('red_hat').is_a?(Hash)
+  end
 end

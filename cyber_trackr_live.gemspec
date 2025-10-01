@@ -43,6 +43,10 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'faraday-multipart', '~> 1.0'
   spec.add_dependency 'marcel', '~> 1.0'
 
+  # Optional optimization dependencies (add to gemspec metadata)
+  # Install with: gem install cyber_trackr_live --development
+  # Or manually: gem install faraday-http-cache limiter
+
   # Development dependencies
   spec.add_development_dependency 'bundler', '~> 2.0'
   spec.add_development_dependency 'bundler-audit', '~> 0.9'

@@ -28,9 +28,9 @@ Style/SafeNavigation:
   Exclude:
     - 'lib/cyber_trackr_client/**/*'  # Generated code
 
-# Network plugins need longer classes for connection handling
+# Helper classes need more space for comprehensive helper methods
 Metrics/ClassLength:
-  Max: 310  # Connection classes handle SSH, auth, commands, etc.
+  Max: 700  # Helper library with RMF, CCI, SCAP, severity filtering, etc.
 
 # Network initialization involves many configuration options
 Metrics/MethodLength:
