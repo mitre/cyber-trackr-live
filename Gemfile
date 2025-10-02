@@ -6,6 +6,6 @@ source 'https://rubygems.org'
 gemspec
 
 # Additional runtime dependencies for optimization features
-gem 'faraday-http-cache', '~> 2.5'  # HTTP caching middleware
 gem 'activesupport', '~> 7.0'       # Required for faraday-http-cache
+gem 'faraday-http-cache', '~> 2.5'  # HTTP caching middleware
 gem 'ruby-limiter', '~> 2.3'        # Rate limiting
