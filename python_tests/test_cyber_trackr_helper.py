@@ -14,6 +14,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "python_client"))
 
 from cyber_trackr_helper import CyberTrackrHelper
 
+pytestmark = pytest.mark.unit  # Mark all tests in this file as unit tests
+
 
 class TestStigSrgDetection:
     """Test SRG detection logic (matches Ruby tests)."""
